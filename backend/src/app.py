@@ -8,12 +8,12 @@ from fastapi import Depends, FastAPI, Query
 from src.cache import client
 from src.config import settings
 from src.database import migrate, pool
-from src.domain import contract, decision
+from src.domain import contract, cutplan, decision
 from src.enums import Role
 from src.errors import configure_errors
 from src.middleware import limit_body, request_context
 from src.models import audit
-from src.routes import auth, datasets, reviews, runs
+from src.routes import auth, cutplans, datasets, reviews, runs
 from src.security import require
 
 
@@ -39,7 +39,7 @@ app = FastAPI(title=contract.TITLE, description=contract.WORKFLOW, version="1.0.
 configure_errors(app)
 app.middleware("http")(limit_body)
 app.middleware("http")(request_context)
-for router in (auth.router, datasets.router, runs.router, reviews.router):
+for router in (auth.router, datasets.router, runs.router, reviews.router, cutplans.router):
     app.include_router(router, prefix="/api")
 
 
@@ -60,6 +60,21 @@ def workflow():
         "observation": contract.Observation.model_json_schema(),
         "parameters": contract.Parameters.model_json_schema(),
         "handoff_rule": decision.RULE, "handoff_route": "/api/runs/{run_id}/release/cover-board-coupons",
+        "cut_reconciliation": {
+            "route": "/api/cut-reconciliation/report",
+            "rules_route": "/api/cut-reconciliation/rules",
+            "lot_valid_rule": "each held-out lot needs >= 90% of paired (gap, rebound) error pairs passing both bands",
+            "gap_error_band_mm": cutplan.CutPolicy().gap_error_band_mm,
+            "rebound_error_band_deg": cutplan.CutPolicy().rebound_error_band_deg,
+            "formats": [
+                {"format": name, "gap_limit_mm": gap, "rebound_limit_deg": rebound, "min_board_mm": thickness}
+                for name, gap, rebound, thickness in cutplan.FORMATS
+            ],
+            "one_cut_per_lot": True,
+            "frozen_cuts_keep_format_and_lot": True,
+            "objective": "maximize number of cover formats holding at least one valid specimen with remaining slots",
+            "ordering": "retest/cut concurrency adjudicated by ledger posting order (at, seq); read back cut order basis",
+        },
     }
 
 

@@ -53,6 +53,22 @@ curl --fail http://127.0.0.1:18303/api/auth/login \
 
 模拟样本来自 12 个批次，每批 15 个纸板样块。用默认组件数核验整批隔离，打乱样块次序后比较预测，复制测量列核查秩不足，提交零容量或超出批次总量的容量核对份数。
 
+## 切样单复测对账与版式覆盖（班次新口径）
+
+审批通过的 PLS 模型给出每块样块的缝隙、回弹预测后，本班按更严的留出对账口径重排切样单。规则内核在 `backend/src/domain/cutplan.py`，是不依赖数据库与 Web 框架的确定性纯函数；`POST /api/cut-reconciliation/report` 接收观测、获批 `artifact.records`、切样单回读文档、晚到复测台账与可选策略，返回完整对账与重排报告，`GET /api/cut-reconciliation/rules` 回读当前参数。
+
+1. **成对误差加回**：误差对按 `有效实测（含复测更正）− 获批预测` 计算，两项始终成对；`预测 + 误差` 即加回后的当前有效缝隙/回弹对。默认双项误差带为缝隙 ≤ 0.70 mm（沿用 `holdout_gap_mae_mm ≤ 0.70` 的团队验收带）、合页反弹 ≤ 2.0°，可经策略参数覆盖；另提供按版式试验包络判定的 `gate_basis="envelope"` 交叉口径。
+2. **九成有效试样**：每个整批留出批次（c18 为 `board-lot-01/05/09`，各 15 块）至少 90% 的误差对让两项同时达标才算有效批次；用整数精确比较 `passed*10 >= 9*n`，15 块时需 ≥14 对。
+3. **晚到复测与冻结占用**：复测记录是 append-only 台账，按入账时间与序号折叠，支持任一时点回读。切样单中 `cut` 条目已裁，**永远占住原版式名额和纸板批次**；复测更正后失格的已裁块只从有效数扣减，不释放名额与批次。`planned` 未裁条目可自由更换样块与版式，不预先占批次。
+4. **余位最大化版式覆盖**：已裁批次不可再用，最终计划每批限裁一块；`optimize_remaining` 用动态规划在“批次→版式”分配上精确最大化 `(最终有有效试样的版式数, 新排有效块数, 三项归一化裕度和)`，平局按 `(版式序, 批次, 样块)` 确定性打破。单块适配沿用 `decision.FORMATS` 的缝隙/反弹/最小板厚三条件与最小裕度口径。
+5. **并发按入账先后**：`merge_ledger` 把审批、切样单回读、开裁、复测入账合并为按 `(UTC 时间, seq, 原始下标)` 排序的台账；每条已裁/补裁记录回读开裁时点之前已入账的复测给出判定，同一时刻以台账序号（入账先后）为准。开裁依据以切样单回读的 `basis`（run_id、输入 SHA-256、组件数、规划器）为准。
+
+### c18 确定性演练与复算
+
+`cd backend && python scripts/cut_reconcile_demo.py` 复用同一固定种子的 180 行观测与 components=2 获批结果（缝隙 MAE 0.165908），回读 `capacity=9` 的既有轮转切样单（前 5 块已裁、后 4 块为余位），构造 5 条晚到复测与 2 条补裁并发记录，产出仓库根目录 `cut-output/cut-report.{json,md}`（可用 `CUT_DEMO_OUTPUT` 或 `--output-dir` 改目录）。演练结论：三条留出批次经更正后均 15/15 达标；已裁 `QYD-C18-20261202-01-Q03`（`coupon-02-05` 缝隙更正 3.72 mm 超精装硬封面上限）与 `…-Q05`（`coupon-12-09` 反弹更正 16.60° 超口袋本上限）失格扣减但仍占批次；4 个余位重排为 `NEW-01 coupon-04-01/board-lot-04→pocket_book`、`NEW-02 coupon-03-06/board-lot-03→case_binding`、`NEW-03 coupon-07-07/board-lot-07→case_binding`、`NEW-04 coupon-11-10/board-lot-11→case_binding`，最终三种版式全部有有效试样（覆盖 3/3，达到上限）；补裁并发 4 单按入账先后回读依据后全部确认。DP 最优解已用独立穷举（4 个不同批次×3 版式）核对一致。
+
+规则与 HTTP 契约测试在 `backend/tests/`（31 项，纯内核与 TestClient，不需要 PostgreSQL/Redis；运行 `cd backend && python -m pytest tests/`）。
+
 ## 观测与算法
 
 每行均需提供批次内唯一的 `id`。范围、参数默认值和错误由 `/api/workflow` 与 API 共同约束。
@@ -74,8 +90,9 @@ curl --fail http://127.0.0.1:18303/api/auth/login \
 
 ## 源码
 
-- `backend/src/domain/` 定义观测、算法、复核门槛和样本。
-- `backend/src/routes/`、`schemas/`、`services/`、`models/` 分别处理 HTTP、数据结构、业务和查询。
+- `backend/src/domain/` 定义观测、算法、复核门槛和样本；`cutplan.py` 是切样单复测对账、九成批次门槛、台账并发顺序与版式覆盖最大化的纯规则内核。
+- `backend/src/routes/`、`schemas/`、`services/`、`models/` 分别处理 HTTP、数据结构、业务和查询；`routes/cutplans.py` 与 `schemas/cutplan.py` 提供对账预览接口。
+- `backend/scripts/cut_reconcile_demo.py` 用 c18 真实拟合结果走完整班次并生成 `cut-output/`；`backend/tests/` 覆盖规则边界与 HTTP 契约。
 - `backend/src/worker.py` 执行后台任务。PostgreSQL 保存队列和领取租约，Redis 加速唤醒并执行请求配额。
 - `backend/migrations/` 保存数据库约束。角色、作业状态及审核枚举同时见 `backend/src/enums.py`。
 

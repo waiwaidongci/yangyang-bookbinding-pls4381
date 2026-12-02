@@ -1,0 +1,3239 @@
+{
+  "title": "梧岫装订 c18 切样单复测对账与版式覆盖最大化演练报告",
+  "scenario": "wuxiu-board-coupon-c18.json · 2026-12-02 白班（+08:00）确定性演练",
+  "generated_at": "2026-12-02T12:00:00+08:00",
+  "data_basis": {
+    "sample_file": "wuxiu-board-coupon-c18.json",
+    "fixture_seed": 76919,
+    "rows": 180,
+    "lots": [
+      "board-lot-01",
+      "board-lot-02",
+      "board-lot-03",
+      "board-lot-04",
+      "board-lot-05",
+      "board-lot-06",
+      "board-lot-07",
+      "board-lot-08",
+      "board-lot-09",
+      "board-lot-10",
+      "board-lot-11",
+      "board-lot-12"
+    ],
+    "model": {
+      "name": "PLSRegression",
+      "components": 2,
+      "scale": true
+    },
+    "dataset_sha256": "be1c9e12f1fd89c21cc58518179473a535614777e95d427037ccd5077fa34c7e",
+    "approved_run_id": "run-c18-pls-c2-be1c9e12",
+    "metrics": {
+      "holdout_gap_mae_mm": 0.165908,
+      "holdout_rebound_mae_deg": 0.964419
+    },
+    "approval": {
+      "metric": "holdout_gap_mae_mm",
+      "threshold": 0.7,
+      "observed": 0.165908,
+      "approved": true
+    }
+  },
+  "rule_parameters": {
+    "lot_valid_ratio": ">= 90% (exact integer compare passed*10 >= 9*n; n=15 -> >=14)",
+    "dual_error_bands": {
+      "gap_mm": 0.7,
+      "rebound_deg": 2.0
+    },
+    "format_envelopes": [
+      {
+        "format": "flush_album",
+        "gap_limit_mm": 2.7,
+        "rebound_limit_deg": 20.0,
+        "min_board_mm": 2.5
+      },
+      {
+        "format": "pocket_book",
+        "gap_limit_mm": 3.2,
+        "rebound_limit_deg": 16.0,
+        "min_board_mm": 2.05
+      },
+      {
+        "format": "case_binding",
+        "gap_limit_mm": 3.5,
+        "rebound_limit_deg": 19.0,
+        "min_board_mm": 2.3
+      }
+    ],
+    "one_cut_per_lot": true,
+    "capacity": 9,
+    "already_cut": 5,
+    "remaining_slots": 4,
+    "ordering_rule": "merge ledger by (at UTC, seq, original index); equal timestamp -> ledger posting sequence"
+  },
+  "model_error_overview": {
+    "holdout_lots": [
+      "board-lot-01",
+      "board-lot-05",
+      "board-lot-09"
+    ],
+    "holdout_coupons": 45
+  },
+  "lot_gates": {
+    "rule": "each held-out lot needs >= 90% dual-passing error pairs",
+    "threshold_ratio": 0.9,
+    "gate_basis": "error_band",
+    "lots": {
+      "board-lot-01": {
+        "lot": "board-lot-01",
+        "supplier": "BARK",
+        "held_out": true,
+        "coupon_count": 15,
+        "dual_pass_count": 15,
+        "dual_fail_count": 0,
+        "pass_ratio": 1.0,
+        "required_pass_count": 14,
+        "valid_specimen_batch": true,
+        "gate_basis": "error_band",
+        "bands": {
+          "gap_mm": 0.7,
+          "rebound_deg": 2.0
+        },
+        "passed_ids": [
+          "coupon-01-01",
+          "coupon-01-02",
+          "coupon-01-03",
+          "coupon-01-04",
+          "coupon-01-05",
+          "coupon-01-06",
+          "coupon-01-07",
+          "coupon-01-08",
+          "coupon-01-09",
+          "coupon-01-10",
+          "coupon-01-11",
+          "coupon-01-12",
+          "coupon-01-13",
+          "coupon-01-14",
+          "coupon-01-15"
+        ],
+        "failed_pairs": []
+      },
+      "board-lot-02": {
+        "lot": "board-lot-02",
+        "supplier": "BARK",
+        "held_out": false,
+        "coupon_count": 15,
+        "dual_pass_count": 14,
+        "dual_fail_count": 1,
+        "pass_ratio": 0.933333,
+        "required_pass_count": 14,
+        "valid_specimen_batch": true,
+        "gate_basis": "error_band",
+        "bands": {
+          "gap_mm": 0.7,
+          "rebound_deg": 2.0
+        },
+        "passed_ids": [
+          "coupon-02-01",
+          "coupon-02-02",
+          "coupon-02-03",
+          "coupon-02-04",
+          "coupon-02-06",
+          "coupon-02-07",
+          "coupon-02-08",
+          "coupon-02-09",
+          "coupon-02-10",
+          "coupon-02-11",
+          "coupon-02-12",
+          "coupon-02-13",
+          "coupon-02-14",
+          "coupon-02-15"
+        ],
+        "failed_pairs": [
+          {
+            "id": "coupon-02-05",
+            "abs_error_gap_mm": 2.210957,
+            "abs_error_rebound_deg": 0.494562,
+            "reasons": [
+              "gap_error_band"
+            ]
+          }
+        ]
+      },
+      "board-lot-03": {
+        "lot": "board-lot-03",
+        "supplier": "BARK",
+        "held_out": false,
+        "coupon_count": 15,
+        "dual_pass_count": 14,
+        "dual_fail_count": 1,
+        "pass_ratio": 0.933333,
+        "required_pass_count": 14,
+        "valid_specimen_batch": true,
+        "gate_basis": "error_band",
+        "bands": {
+          "gap_mm": 0.7,
+          "rebound_deg": 2.0
+        },
+        "passed_ids": [
+          "coupon-03-01",
+          "coupon-03-02",
+          "coupon-03-03",
+          "coupon-03-05",
+          "coupon-03-06",
+          "coupon-03-07",
+          "coupon-03-08",
+          "coupon-03-09",
+          "coupon-03-10",
+          "coupon-03-11",
+          "coupon-03-12",
+          "coupon-03-13",
+          "coupon-03-14",
+          "coupon-03-15"
+        ],
+        "failed_pairs": [
+          {
+            "id": "coupon-03-04",
+            "abs_error_gap_mm": 0.018097,
+            "abs_error_rebound_deg": 2.040616,
+            "reasons": [
+              "rebound_error_band"
+            ]
+          }
+        ]
+      },
+      "board-lot-04": {
+        "lot": "board-lot-04",
+        "supplier": "BARK",
+        "held_out": false,
+        "coupon_count": 15,
+        "dual_pass_count": 15,
+        "dual_fail_count": 0,
+        "pass_ratio": 1.0,
+        "required_pass_count": 14,
+        "valid_specimen_batch": true,
+        "gate_basis": "error_band",
+        "bands": {
+          "gap_mm": 0.7,
+          "rebound_deg": 2.0
+        },
+        "passed_ids": [
+          "coupon-04-01",
+          "coupon-04-02",
+          "coupon-04-03",
+          "coupon-04-04",
+          "coupon-04-05",
+          "coupon-04-06",
+          "coupon-04-07",
+          "coupon-04-08",
+          "coupon-04-09",
+          "coupon-04-10",
+          "coupon-04-11",
+          "coupon-04-12",
+          "coupon-04-13",
+          "coupon-04-14",
+          "coupon-04-15"
+        ],
+        "failed_pairs": []
+      },
+      "board-lot-05": {
+        "lot": "board-lot-05",
+        "supplier": "FIBER",
+        "held_out": true,
+        "coupon_count": 15,
+        "dual_pass_count": 15,
+        "dual_fail_count": 0,
+        "pass_ratio": 1.0,
+        "required_pass_count": 14,
+        "valid_specimen_batch": true,
+        "gate_basis": "error_band",
+        "bands": {
+          "gap_mm": 0.7,
+          "rebound_deg": 2.0
+        },
+        "passed_ids": [
+          "coupon-05-01",
+          "coupon-05-02",
+          "coupon-05-03",
+          "coupon-05-04",
+          "coupon-05-05",
+          "coupon-05-06",
+          "coupon-05-07",
+          "coupon-05-08",
+          "coupon-05-09",
+          "coupon-05-10",
+          "coupon-05-11",
+          "coupon-05-12",
+          "coupon-05-13",
+          "coupon-05-14",
+          "coupon-05-15"
+        ],
+        "failed_pairs": []
+      },
+      "board-lot-06": {
+        "lot": "board-lot-06",
+        "supplier": "FIBER",
+        "held_out": false,
+        "coupon_count": 15,
+        "dual_pass_count": 15,
+        "dual_fail_count": 0,
+        "pass_ratio": 1.0,
+        "required_pass_count": 14,
+        "valid_specimen_batch": true,
+        "gate_basis": "error_band",
+        "bands": {
+          "gap_mm": 0.7,
+          "rebound_deg": 2.0
+        },
+        "passed_ids": [
+          "coupon-06-01",
+          "coupon-06-02",
+          "coupon-06-03",
+          "coupon-06-04",
+          "coupon-06-05",
+          "coupon-06-06",
+          "coupon-06-07",
+          "coupon-06-08",
+          "coupon-06-09",
+          "coupon-06-10",
+          "coupon-06-11",
+          "coupon-06-12",
+          "coupon-06-13",
+          "coupon-06-14",
+          "coupon-06-15"
+        ],
+        "failed_pairs": []
+      },
+      "board-lot-07": {
+        "lot": "board-lot-07",
+        "supplier": "FIBER",
+        "held_out": false,
+        "coupon_count": 15,
+        "dual_pass_count": 15,
+        "dual_fail_count": 0,
+        "pass_ratio": 1.0,
+        "required_pass_count": 14,
+        "valid_specimen_batch": true,
+        "gate_basis": "error_band",
+        "bands": {
+          "gap_mm": 0.7,
+          "rebound_deg": 2.0
+        },
+        "passed_ids": [
+          "coupon-07-01",
+          "coupon-07-02",
+          "coupon-07-03",
+          "coupon-07-04",
+          "coupon-07-05",
+          "coupon-07-06",
+          "coupon-07-07",
+          "coupon-07-08",
+          "coupon-07-09",
+          "coupon-07-10",
+          "coupon-07-11",
+          "coupon-07-12",
+          "coupon-07-13",
+          "coupon-07-14",
+          "coupon-07-15"
+        ],
+        "failed_pairs": []
+      },
+      "board-lot-08": {
+        "lot": "board-lot-08",
+        "supplier": "FIBER",
+        "held_out": false,
+        "coupon_count": 15,
+        "dual_pass_count": 15,
+        "dual_fail_count": 0,
+        "pass_ratio": 1.0,
+        "required_pass_count": 14,
+        "valid_specimen_batch": true,
+        "gate_basis": "error_band",
+        "bands": {
+          "gap_mm": 0.7,
+          "rebound_deg": 2.0
+        },
+        "passed_ids": [
+          "coupon-08-01",
+          "coupon-08-02",
+          "coupon-08-03",
+          "coupon-08-04",
+          "coupon-08-05",
+          "coupon-08-06",
+          "coupon-08-07",
+          "coupon-08-08",
+          "coupon-08-09",
+          "coupon-08-10",
+          "coupon-08-11",
+          "coupon-08-12",
+          "coupon-08-13",
+          "coupon-08-14",
+          "coupon-08-15"
+        ],
+        "failed_pairs": []
+      },
+      "board-lot-09": {
+        "lot": "board-lot-09",
+        "supplier": "LINEN",
+        "held_out": true,
+        "coupon_count": 15,
+        "dual_pass_count": 15,
+        "dual_fail_count": 0,
+        "pass_ratio": 1.0,
+        "required_pass_count": 14,
+        "valid_specimen_batch": true,
+        "gate_basis": "error_band",
+        "bands": {
+          "gap_mm": 0.7,
+          "rebound_deg": 2.0
+        },
+        "passed_ids": [
+          "coupon-09-01",
+          "coupon-09-02",
+          "coupon-09-03",
+          "coupon-09-04",
+          "coupon-09-05",
+          "coupon-09-06",
+          "coupon-09-07",
+          "coupon-09-08",
+          "coupon-09-09",
+          "coupon-09-10",
+          "coupon-09-11",
+          "coupon-09-12",
+          "coupon-09-13",
+          "coupon-09-14",
+          "coupon-09-15"
+        ],
+        "failed_pairs": []
+      },
+      "board-lot-10": {
+        "lot": "board-lot-10",
+        "supplier": "LINEN",
+        "held_out": false,
+        "coupon_count": 15,
+        "dual_pass_count": 15,
+        "dual_fail_count": 0,
+        "pass_ratio": 1.0,
+        "required_pass_count": 14,
+        "valid_specimen_batch": true,
+        "gate_basis": "error_band",
+        "bands": {
+          "gap_mm": 0.7,
+          "rebound_deg": 2.0
+        },
+        "passed_ids": [
+          "coupon-10-01",
+          "coupon-10-02",
+          "coupon-10-03",
+          "coupon-10-04",
+          "coupon-10-05",
+          "coupon-10-06",
+          "coupon-10-07",
+          "coupon-10-08",
+          "coupon-10-09",
+          "coupon-10-10",
+          "coupon-10-11",
+          "coupon-10-12",
+          "coupon-10-13",
+          "coupon-10-14",
+          "coupon-10-15"
+        ],
+        "failed_pairs": []
+      },
+      "board-lot-11": {
+        "lot": "board-lot-11",
+        "supplier": "LINEN",
+        "held_out": false,
+        "coupon_count": 15,
+        "dual_pass_count": 15,
+        "dual_fail_count": 0,
+        "pass_ratio": 1.0,
+        "required_pass_count": 14,
+        "valid_specimen_batch": true,
+        "gate_basis": "error_band",
+        "bands": {
+          "gap_mm": 0.7,
+          "rebound_deg": 2.0
+        },
+        "passed_ids": [
+          "coupon-11-01",
+          "coupon-11-02",
+          "coupon-11-03",
+          "coupon-11-04",
+          "coupon-11-05",
+          "coupon-11-06",
+          "coupon-11-07",
+          "coupon-11-08",
+          "coupon-11-09",
+          "coupon-11-10",
+          "coupon-11-11",
+          "coupon-11-12",
+          "coupon-11-13",
+          "coupon-11-14",
+          "coupon-11-15"
+        ],
+        "failed_pairs": []
+      },
+      "board-lot-12": {
+        "lot": "board-lot-12",
+        "supplier": "LINEN",
+        "held_out": false,
+        "coupon_count": 15,
+        "dual_pass_count": 14,
+        "dual_fail_count": 1,
+        "pass_ratio": 0.933333,
+        "required_pass_count": 14,
+        "valid_specimen_batch": true,
+        "gate_basis": "error_band",
+        "bands": {
+          "gap_mm": 0.7,
+          "rebound_deg": 2.0
+        },
+        "passed_ids": [
+          "coupon-12-01",
+          "coupon-12-02",
+          "coupon-12-03",
+          "coupon-12-04",
+          "coupon-12-05",
+          "coupon-12-06",
+          "coupon-12-07",
+          "coupon-12-08",
+          "coupon-12-10",
+          "coupon-12-11",
+          "coupon-12-12",
+          "coupon-12-13",
+          "coupon-12-14",
+          "coupon-12-15"
+        ],
+        "failed_pairs": [
+          {
+            "id": "coupon-12-09",
+            "abs_error_gap_mm": 0.073567,
+            "abs_error_rebound_deg": 3.154948,
+            "reasons": [
+              "rebound_error_band"
+            ]
+          }
+        ]
+      }
+    },
+    "valid_held_lots": [
+      "board-lot-01",
+      "board-lot-05",
+      "board-lot-09"
+    ]
+  },
+  "envelope_crosscheck": {
+    "gate_basis": "envelope",
+    "matrix": {
+      "board-lot-01": {
+        "held_out": true,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 8,
+            "pass_ratio": 0.533333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-01-01",
+              "coupon-01-03",
+              "coupon-01-04",
+              "coupon-01-05",
+              "coupon-01-09",
+              "coupon-01-10",
+              "coupon-01-12",
+              "coupon-01-15"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 6,
+            "pass_ratio": 0.4,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-01-01",
+              "coupon-01-03",
+              "coupon-01-04",
+              "coupon-01-09",
+              "coupon-01-10",
+              "coupon-01-11"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 13,
+            "pass_ratio": 0.866667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-01-01",
+              "coupon-01-02",
+              "coupon-01-03",
+              "coupon-01-04",
+              "coupon-01-05",
+              "coupon-01-07",
+              "coupon-01-08",
+              "coupon-01-09",
+              "coupon-01-10",
+              "coupon-01-11",
+              "coupon-01-12",
+              "coupon-01-14",
+              "coupon-01-15"
+            ]
+          }
+        }
+      },
+      "board-lot-02": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 9,
+            "pass_ratio": 0.6,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-02-01",
+              "coupon-02-02",
+              "coupon-02-04",
+              "coupon-02-06",
+              "coupon-02-07",
+              "coupon-02-08",
+              "coupon-02-10",
+              "coupon-02-12",
+              "coupon-02-13"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 2,
+            "pass_ratio": 0.133333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-02-01",
+              "coupon-02-07"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 9,
+            "pass_ratio": 0.6,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-02-01",
+              "coupon-02-02",
+              "coupon-02-04",
+              "coupon-02-07",
+              "coupon-02-09",
+              "coupon-02-11",
+              "coupon-02-12",
+              "coupon-02-13",
+              "coupon-02-15"
+            ]
+          }
+        }
+      },
+      "board-lot-03": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 8,
+            "pass_ratio": 0.533333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-03-02",
+              "coupon-03-03",
+              "coupon-03-04",
+              "coupon-03-06",
+              "coupon-03-07",
+              "coupon-03-08",
+              "coupon-03-09",
+              "coupon-03-15"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 2,
+            "pass_ratio": 0.133333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-03-06",
+              "coupon-03-12"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 14,
+            "pass_ratio": 0.933333,
+            "valid_at_90pct": true,
+            "passed_ids": [
+              "coupon-03-01",
+              "coupon-03-02",
+              "coupon-03-03",
+              "coupon-03-04",
+              "coupon-03-05",
+              "coupon-03-06",
+              "coupon-03-07",
+              "coupon-03-08",
+              "coupon-03-10",
+              "coupon-03-11",
+              "coupon-03-12",
+              "coupon-03-13",
+              "coupon-03-14",
+              "coupon-03-15"
+            ]
+          }
+        }
+      },
+      "board-lot-04": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 8,
+            "pass_ratio": 0.533333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-04-01",
+              "coupon-04-03",
+              "coupon-04-06",
+              "coupon-04-07",
+              "coupon-04-08",
+              "coupon-04-09",
+              "coupon-04-10",
+              "coupon-04-12"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 3,
+            "pass_ratio": 0.2,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-04-01",
+              "coupon-04-05",
+              "coupon-04-13"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 9,
+            "pass_ratio": 0.6,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-04-01",
+              "coupon-04-05",
+              "coupon-04-06",
+              "coupon-04-07",
+              "coupon-04-08",
+              "coupon-04-09",
+              "coupon-04-10",
+              "coupon-04-12",
+              "coupon-04-13"
+            ]
+          }
+        }
+      },
+      "board-lot-05": {
+        "held_out": true,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 8,
+            "pass_ratio": 0.533333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-05-01",
+              "coupon-05-02",
+              "coupon-05-04",
+              "coupon-05-05",
+              "coupon-05-06",
+              "coupon-05-07",
+              "coupon-05-10",
+              "coupon-05-12"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 8,
+            "pass_ratio": 0.533333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-05-01",
+              "coupon-05-04",
+              "coupon-05-05",
+              "coupon-05-06",
+              "coupon-05-09",
+              "coupon-05-10",
+              "coupon-05-11",
+              "coupon-05-13"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 13,
+            "pass_ratio": 0.866667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-05-01",
+              "coupon-05-03",
+              "coupon-05-04",
+              "coupon-05-05",
+              "coupon-05-06",
+              "coupon-05-07",
+              "coupon-05-09",
+              "coupon-05-10",
+              "coupon-05-11",
+              "coupon-05-12",
+              "coupon-05-13",
+              "coupon-05-14",
+              "coupon-05-15"
+            ]
+          }
+        }
+      },
+      "board-lot-06": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 7,
+            "pass_ratio": 0.466667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-06-01",
+              "coupon-06-04",
+              "coupon-06-07",
+              "coupon-06-09",
+              "coupon-06-10",
+              "coupon-06-11",
+              "coupon-06-13"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 7,
+            "pass_ratio": 0.466667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-06-02",
+              "coupon-06-03",
+              "coupon-06-08",
+              "coupon-06-09",
+              "coupon-06-11",
+              "coupon-06-12",
+              "coupon-06-13"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 13,
+            "pass_ratio": 0.866667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-06-01",
+              "coupon-06-02",
+              "coupon-06-03",
+              "coupon-06-04",
+              "coupon-06-07",
+              "coupon-06-08",
+              "coupon-06-09",
+              "coupon-06-10",
+              "coupon-06-11",
+              "coupon-06-12",
+              "coupon-06-13",
+              "coupon-06-14",
+              "coupon-06-15"
+            ]
+          }
+        }
+      },
+      "board-lot-07": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 5,
+            "pass_ratio": 0.333333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-07-01",
+              "coupon-07-07",
+              "coupon-07-08",
+              "coupon-07-11",
+              "coupon-07-15"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 3,
+            "pass_ratio": 0.2,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-07-07",
+              "coupon-07-08",
+              "coupon-07-12"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 7,
+            "pass_ratio": 0.466667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-07-05",
+              "coupon-07-07",
+              "coupon-07-08",
+              "coupon-07-09",
+              "coupon-07-11",
+              "coupon-07-12",
+              "coupon-07-15"
+            ]
+          }
+        }
+      },
+      "board-lot-08": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 8,
+            "pass_ratio": 0.533333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-08-02",
+              "coupon-08-03",
+              "coupon-08-06",
+              "coupon-08-10",
+              "coupon-08-11",
+              "coupon-08-12",
+              "coupon-08-13",
+              "coupon-08-14"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 2,
+            "pass_ratio": 0.133333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-08-03",
+              "coupon-08-06"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 9,
+            "pass_ratio": 0.6,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-08-02",
+              "coupon-08-03",
+              "coupon-08-04",
+              "coupon-08-05",
+              "coupon-08-06",
+              "coupon-08-07",
+              "coupon-08-12",
+              "coupon-08-13",
+              "coupon-08-14"
+            ]
+          }
+        }
+      },
+      "board-lot-09": {
+        "held_out": true,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 7,
+            "pass_ratio": 0.466667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-09-01",
+              "coupon-09-02",
+              "coupon-09-05",
+              "coupon-09-08",
+              "coupon-09-09",
+              "coupon-09-12",
+              "coupon-09-13"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 7,
+            "pass_ratio": 0.466667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-09-02",
+              "coupon-09-05",
+              "coupon-09-06",
+              "coupon-09-08",
+              "coupon-09-13",
+              "coupon-09-14",
+              "coupon-09-15"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 12,
+            "pass_ratio": 0.8,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-09-02",
+              "coupon-09-03",
+              "coupon-09-05",
+              "coupon-09-06",
+              "coupon-09-07",
+              "coupon-09-08",
+              "coupon-09-09",
+              "coupon-09-11",
+              "coupon-09-12",
+              "coupon-09-13",
+              "coupon-09-14",
+              "coupon-09-15"
+            ]
+          }
+        }
+      },
+      "board-lot-10": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 6,
+            "pass_ratio": 0.4,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-10-01",
+              "coupon-10-02",
+              "coupon-10-05",
+              "coupon-10-06",
+              "coupon-10-07",
+              "coupon-10-14"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 5,
+            "pass_ratio": 0.333333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-10-01",
+              "coupon-10-02",
+              "coupon-10-05",
+              "coupon-10-06",
+              "coupon-10-08"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 10,
+            "pass_ratio": 0.666667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-10-01",
+              "coupon-10-02",
+              "coupon-10-04",
+              "coupon-10-05",
+              "coupon-10-06",
+              "coupon-10-07",
+              "coupon-10-08",
+              "coupon-10-09",
+              "coupon-10-14",
+              "coupon-10-15"
+            ]
+          }
+        }
+      },
+      "board-lot-11": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 6,
+            "pass_ratio": 0.4,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-11-01",
+              "coupon-11-03",
+              "coupon-11-06",
+              "coupon-11-10",
+              "coupon-11-11",
+              "coupon-11-14"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 5,
+            "pass_ratio": 0.333333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-11-01",
+              "coupon-11-04",
+              "coupon-11-10",
+              "coupon-11-13",
+              "coupon-11-15"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 9,
+            "pass_ratio": 0.6,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-11-01",
+              "coupon-11-03",
+              "coupon-11-04",
+              "coupon-11-06",
+              "coupon-11-10",
+              "coupon-11-12",
+              "coupon-11-13",
+              "coupon-11-14",
+              "coupon-11-15"
+            ]
+          }
+        }
+      },
+      "board-lot-12": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 5,
+            "pass_ratio": 0.333333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-12-04",
+              "coupon-12-05",
+              "coupon-12-07",
+              "coupon-12-09",
+              "coupon-12-14"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 1,
+            "pass_ratio": 0.066667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-12-01"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 7,
+            "pass_ratio": 0.466667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-12-01",
+              "coupon-12-04",
+              "coupon-12-05",
+              "coupon-12-06",
+              "coupon-12-07",
+              "coupon-12-09",
+              "coupon-12-14"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "envelope_crosscheck_original": {
+    "gate_basis": "envelope",
+    "matrix": {
+      "board-lot-01": {
+        "held_out": true,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 8,
+            "pass_ratio": 0.533333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-01-01",
+              "coupon-01-03",
+              "coupon-01-04",
+              "coupon-01-05",
+              "coupon-01-09",
+              "coupon-01-10",
+              "coupon-01-12",
+              "coupon-01-15"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 6,
+            "pass_ratio": 0.4,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-01-01",
+              "coupon-01-03",
+              "coupon-01-04",
+              "coupon-01-09",
+              "coupon-01-10",
+              "coupon-01-11"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 13,
+            "pass_ratio": 0.866667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-01-01",
+              "coupon-01-02",
+              "coupon-01-03",
+              "coupon-01-04",
+              "coupon-01-05",
+              "coupon-01-07",
+              "coupon-01-08",
+              "coupon-01-09",
+              "coupon-01-10",
+              "coupon-01-11",
+              "coupon-01-12",
+              "coupon-01-14",
+              "coupon-01-15"
+            ]
+          }
+        }
+      },
+      "board-lot-02": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 10,
+            "pass_ratio": 0.666667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-02-01",
+              "coupon-02-02",
+              "coupon-02-04",
+              "coupon-02-05",
+              "coupon-02-06",
+              "coupon-02-07",
+              "coupon-02-08",
+              "coupon-02-10",
+              "coupon-02-12",
+              "coupon-02-13"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 3,
+            "pass_ratio": 0.2,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-02-01",
+              "coupon-02-05",
+              "coupon-02-07"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 10,
+            "pass_ratio": 0.666667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-02-01",
+              "coupon-02-02",
+              "coupon-02-04",
+              "coupon-02-05",
+              "coupon-02-07",
+              "coupon-02-09",
+              "coupon-02-11",
+              "coupon-02-12",
+              "coupon-02-13",
+              "coupon-02-15"
+            ]
+          }
+        }
+      },
+      "board-lot-03": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 8,
+            "pass_ratio": 0.533333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-03-02",
+              "coupon-03-03",
+              "coupon-03-04",
+              "coupon-03-06",
+              "coupon-03-07",
+              "coupon-03-08",
+              "coupon-03-09",
+              "coupon-03-15"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 2,
+            "pass_ratio": 0.133333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-03-06",
+              "coupon-03-12"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 14,
+            "pass_ratio": 0.933333,
+            "valid_at_90pct": true,
+            "passed_ids": [
+              "coupon-03-01",
+              "coupon-03-02",
+              "coupon-03-03",
+              "coupon-03-04",
+              "coupon-03-05",
+              "coupon-03-06",
+              "coupon-03-07",
+              "coupon-03-08",
+              "coupon-03-10",
+              "coupon-03-11",
+              "coupon-03-12",
+              "coupon-03-13",
+              "coupon-03-14",
+              "coupon-03-15"
+            ]
+          }
+        }
+      },
+      "board-lot-04": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 8,
+            "pass_ratio": 0.533333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-04-01",
+              "coupon-04-03",
+              "coupon-04-06",
+              "coupon-04-07",
+              "coupon-04-08",
+              "coupon-04-09",
+              "coupon-04-10",
+              "coupon-04-12"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 3,
+            "pass_ratio": 0.2,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-04-01",
+              "coupon-04-05",
+              "coupon-04-13"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 9,
+            "pass_ratio": 0.6,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-04-01",
+              "coupon-04-05",
+              "coupon-04-06",
+              "coupon-04-07",
+              "coupon-04-08",
+              "coupon-04-09",
+              "coupon-04-10",
+              "coupon-04-12",
+              "coupon-04-13"
+            ]
+          }
+        }
+      },
+      "board-lot-05": {
+        "held_out": true,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 8,
+            "pass_ratio": 0.533333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-05-01",
+              "coupon-05-02",
+              "coupon-05-04",
+              "coupon-05-05",
+              "coupon-05-06",
+              "coupon-05-07",
+              "coupon-05-10",
+              "coupon-05-12"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 8,
+            "pass_ratio": 0.533333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-05-01",
+              "coupon-05-04",
+              "coupon-05-05",
+              "coupon-05-06",
+              "coupon-05-09",
+              "coupon-05-10",
+              "coupon-05-11",
+              "coupon-05-13"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 13,
+            "pass_ratio": 0.866667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-05-01",
+              "coupon-05-03",
+              "coupon-05-04",
+              "coupon-05-05",
+              "coupon-05-06",
+              "coupon-05-07",
+              "coupon-05-09",
+              "coupon-05-10",
+              "coupon-05-11",
+              "coupon-05-12",
+              "coupon-05-13",
+              "coupon-05-14",
+              "coupon-05-15"
+            ]
+          }
+        }
+      },
+      "board-lot-06": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 7,
+            "pass_ratio": 0.466667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-06-01",
+              "coupon-06-04",
+              "coupon-06-07",
+              "coupon-06-09",
+              "coupon-06-10",
+              "coupon-06-11",
+              "coupon-06-13"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 7,
+            "pass_ratio": 0.466667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-06-02",
+              "coupon-06-03",
+              "coupon-06-08",
+              "coupon-06-09",
+              "coupon-06-11",
+              "coupon-06-12",
+              "coupon-06-13"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 13,
+            "pass_ratio": 0.866667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-06-01",
+              "coupon-06-02",
+              "coupon-06-03",
+              "coupon-06-04",
+              "coupon-06-07",
+              "coupon-06-08",
+              "coupon-06-09",
+              "coupon-06-10",
+              "coupon-06-11",
+              "coupon-06-12",
+              "coupon-06-13",
+              "coupon-06-14",
+              "coupon-06-15"
+            ]
+          }
+        }
+      },
+      "board-lot-07": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 5,
+            "pass_ratio": 0.333333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-07-01",
+              "coupon-07-07",
+              "coupon-07-08",
+              "coupon-07-11",
+              "coupon-07-15"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 3,
+            "pass_ratio": 0.2,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-07-07",
+              "coupon-07-08",
+              "coupon-07-12"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 7,
+            "pass_ratio": 0.466667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-07-05",
+              "coupon-07-07",
+              "coupon-07-08",
+              "coupon-07-09",
+              "coupon-07-11",
+              "coupon-07-12",
+              "coupon-07-15"
+            ]
+          }
+        }
+      },
+      "board-lot-08": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 8,
+            "pass_ratio": 0.533333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-08-02",
+              "coupon-08-03",
+              "coupon-08-06",
+              "coupon-08-10",
+              "coupon-08-11",
+              "coupon-08-12",
+              "coupon-08-13",
+              "coupon-08-14"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 2,
+            "pass_ratio": 0.133333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-08-03",
+              "coupon-08-06"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 9,
+            "pass_ratio": 0.6,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-08-02",
+              "coupon-08-03",
+              "coupon-08-04",
+              "coupon-08-05",
+              "coupon-08-06",
+              "coupon-08-07",
+              "coupon-08-12",
+              "coupon-08-13",
+              "coupon-08-14"
+            ]
+          }
+        }
+      },
+      "board-lot-09": {
+        "held_out": true,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 7,
+            "pass_ratio": 0.466667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-09-01",
+              "coupon-09-02",
+              "coupon-09-05",
+              "coupon-09-08",
+              "coupon-09-09",
+              "coupon-09-12",
+              "coupon-09-13"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 6,
+            "pass_ratio": 0.4,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-09-02",
+              "coupon-09-05",
+              "coupon-09-06",
+              "coupon-09-08",
+              "coupon-09-14",
+              "coupon-09-15"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 12,
+            "pass_ratio": 0.8,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-09-02",
+              "coupon-09-03",
+              "coupon-09-05",
+              "coupon-09-06",
+              "coupon-09-07",
+              "coupon-09-08",
+              "coupon-09-09",
+              "coupon-09-11",
+              "coupon-09-12",
+              "coupon-09-13",
+              "coupon-09-14",
+              "coupon-09-15"
+            ]
+          }
+        }
+      },
+      "board-lot-10": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 6,
+            "pass_ratio": 0.4,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-10-01",
+              "coupon-10-02",
+              "coupon-10-05",
+              "coupon-10-06",
+              "coupon-10-07",
+              "coupon-10-14"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 5,
+            "pass_ratio": 0.333333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-10-01",
+              "coupon-10-02",
+              "coupon-10-05",
+              "coupon-10-06",
+              "coupon-10-08"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 10,
+            "pass_ratio": 0.666667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-10-01",
+              "coupon-10-02",
+              "coupon-10-04",
+              "coupon-10-05",
+              "coupon-10-06",
+              "coupon-10-07",
+              "coupon-10-08",
+              "coupon-10-09",
+              "coupon-10-14",
+              "coupon-10-15"
+            ]
+          }
+        }
+      },
+      "board-lot-11": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 6,
+            "pass_ratio": 0.4,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-11-01",
+              "coupon-11-03",
+              "coupon-11-06",
+              "coupon-11-10",
+              "coupon-11-11",
+              "coupon-11-14"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 5,
+            "pass_ratio": 0.333333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-11-01",
+              "coupon-11-04",
+              "coupon-11-10",
+              "coupon-11-13",
+              "coupon-11-15"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 9,
+            "pass_ratio": 0.6,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-11-01",
+              "coupon-11-03",
+              "coupon-11-04",
+              "coupon-11-06",
+              "coupon-11-10",
+              "coupon-11-12",
+              "coupon-11-13",
+              "coupon-11-14",
+              "coupon-11-15"
+            ]
+          }
+        }
+      },
+      "board-lot-12": {
+        "held_out": false,
+        "formats": {
+          "flush_album": {
+            "dual_pass_count": 5,
+            "pass_ratio": 0.333333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-12-04",
+              "coupon-12-05",
+              "coupon-12-07",
+              "coupon-12-09",
+              "coupon-12-14"
+            ]
+          },
+          "pocket_book": {
+            "dual_pass_count": 2,
+            "pass_ratio": 0.133333,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-12-01",
+              "coupon-12-09"
+            ]
+          },
+          "case_binding": {
+            "dual_pass_count": 7,
+            "pass_ratio": 0.466667,
+            "valid_at_90pct": false,
+            "passed_ids": [
+              "coupon-12-01",
+              "coupon-12-04",
+              "coupon-12-05",
+              "coupon-12-06",
+              "coupon-12-07",
+              "coupon-12-09",
+              "coupon-12-14"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ledger": [
+    {
+      "ledger_index": 1,
+      "kind": "model_approved",
+      "at": "2026-12-02T00:50:00+00:00",
+      "seq": 0,
+      "ref": "run-c18-pls-c2-be1c9e12",
+      "coupon_id": null,
+      "detail": "reviewer 批准：holdout_gap_mae_mm=0.165908 ≤ 0.70"
+    },
+    {
+      "ledger_index": 2,
+      "kind": "order_readback",
+      "at": "2026-12-02T01:00:00+00:00",
+      "seq": 100,
+      "ref": "QYD-C18-20261202-01",
+      "coupon_id": null,
+      "detail": "回读 capacity=9 切样单作为开裁依据"
+    },
+    {
+      "ledger_index": 3,
+      "kind": "cut_opened",
+      "at": "2026-12-02T01:06:00+00:00",
+      "seq": 101,
+      "ref": "QYD-C18-20261202-01-Q01",
+      "coupon_id": "coupon-08-03",
+      "detail": "已裁开裁：flush_album / board-lot-08"
+    },
+    {
+      "ledger_index": 4,
+      "kind": "cut_opened",
+      "at": "2026-12-02T01:12:00+00:00",
+      "seq": 102,
+      "ref": "QYD-C18-20261202-01-Q02",
+      "coupon_id": "coupon-06-09",
+      "detail": "已裁开裁：pocket_book / board-lot-06"
+    },
+    {
+      "ledger_index": 5,
+      "kind": "cut_opened",
+      "at": "2026-12-02T01:18:00+00:00",
+      "seq": 103,
+      "ref": "QYD-C18-20261202-01-Q03",
+      "coupon_id": "coupon-02-05",
+      "detail": "已裁开裁：case_binding / board-lot-02"
+    },
+    {
+      "ledger_index": 6,
+      "kind": "cut_opened",
+      "at": "2026-12-02T01:24:00+00:00",
+      "seq": 104,
+      "ref": "QYD-C18-20261202-01-Q04",
+      "coupon_id": "coupon-10-07",
+      "detail": "已裁开裁：flush_album / board-lot-10"
+    },
+    {
+      "ledger_index": 7,
+      "kind": "cut_opened",
+      "at": "2026-12-02T01:30:00+00:00",
+      "seq": 105,
+      "ref": "QYD-C18-20261202-01-Q05",
+      "coupon_id": "coupon-12-09",
+      "detail": "已裁开裁：pocket_book / board-lot-12"
+    },
+    {
+      "ledger_index": 8,
+      "kind": "retest_posted",
+      "at": "2026-12-02T02:12:00+00:00",
+      "seq": 1,
+      "ref": "RET-20261202-01",
+      "coupon_id": "coupon-01-02",
+      "detail": "留出批次 board-lot-01 晚到复测：合页反弹更正，误差对回到 2.0° 带内"
+    },
+    {
+      "ledger_index": 9,
+      "kind": "retest_posted",
+      "at": "2026-12-02T02:18:00+00:00",
+      "seq": 2,
+      "ref": "RET-20261202-02",
+      "coupon_id": "coupon-05-14",
+      "detail": "留出批次 board-lot-05 晚到复测：合页反弹更正，误差对回到带内"
+    },
+    {
+      "ledger_index": 10,
+      "kind": "retest_posted",
+      "at": "2026-12-02T02:26:00+00:00",
+      "seq": 3,
+      "ref": "RET-20261202-03",
+      "coupon_id": "coupon-09-13",
+      "detail": "留出批次 board-lot-09 晚到复测：合页反弹更正，误差对回到带内"
+    },
+    {
+      "ledger_index": 11,
+      "kind": "retest_posted",
+      "at": "2026-12-02T02:40:00+00:00",
+      "seq": 4,
+      "ref": "RET-20261202-04",
+      "coupon_id": "coupon-02-05",
+      "detail": "已裁 Q03（精装硬封面 case_binding）复测缝隙更正为 3.72mm，超过 3.50mm 上限"
+    },
+    {
+      "ledger_index": 12,
+      "kind": "retest_posted",
+      "at": "2026-12-02T02:52:00+00:00",
+      "seq": 5,
+      "ref": "RET-20261202-05",
+      "coupon_id": "coupon-12-09",
+      "detail": "已裁 Q05（口袋本 pocket_book）复测反弹更正为 16.60°，超过 16.0° 上限"
+    }
+  ],
+  "cut_order_readback": {
+    "order_no": "QYD-C18-20261202-01",
+    "capacity": 9,
+    "basis": {
+      "run_id": "run-c18-pls-c2-be1c9e12",
+      "dataset_name": "wuxiu-board-coupon-c18.json",
+      "dataset_sha256": "be1c9e12f1fd89c21cc58518179473a535614777e95d427037ccd5077fa34c7e",
+      "components": 2,
+      "model_metrics": {
+        "holdout_gap_mae_mm": 0.165908,
+        "holdout_rebound_mae_deg": 0.964419
+      },
+      "handoff_gate": {
+        "metric": "holdout_gap_mae_mm",
+        "threshold": 0.7,
+        "observed": 0.165908,
+        "approved": true
+      },
+      "planner": "src.domain.handoff.plan",
+      "readback_at": "2026-12-02T09:00:00+08:00",
+      "handoff": {
+        "metric": "holdout_gap_mae_mm",
+        "operator": "<=",
+        "threshold": 0.7,
+        "success_action": "release_cover_board_mockup_cards",
+        "fallback_action": "repeat_board_coupon_and_binding_measurements",
+        "observed": 0.165908,
+        "eligible": true,
+        "action": "release_cover_board_mockup_cards",
+        "review_ids": [
+          "coupon-01-03",
+          "coupon-01-10",
+          "coupon-01-13",
+          "coupon-04-15",
+          "coupon-05-05",
+          "coupon-05-09",
+          "coupon-05-11",
+          "coupon-05-15",
+          "coupon-06-05",
+          "coupon-08-08",
+          "coupon-08-09",
+          "coupon-09-06",
+          "coupon-09-14",
+          "coupon-10-13",
+          "coupon-11-05",
+          "coupon-11-09",
+          "coupon-12-03",
+          "coupon-12-08",
+          "coupon-12-12",
+          "coupon-12-13"
+        ]
+      }
+    },
+    "items": [
+      {
+        "cut_no": "QYD-C18-20261202-01-Q01",
+        "coupon_id": "coupon-08-03",
+        "lot": "board-lot-08",
+        "supplier": "FIBER",
+        "cover_format": "flush_album",
+        "status": "cut",
+        "opened_at": "2026-12-02T01:06:00+00:00",
+        "proposed_by_order": true,
+        "basis": {
+          "order_no": "QYD-C18-20261202-01",
+          "basis_run_id": "run-c18-pls-c2-be1c9e12",
+          "dataset_sha256": "be1c9e12f1fd89c21cc58518179473a535614777e95d427037ccd5077fa34c7e",
+          "components": 2,
+          "planner": "src.domain.handoff.plan",
+          "readback_at": "2026-12-02T01:00:00+00:00"
+        },
+        "effective": {
+          "gap_mm": 2.041,
+          "rebound_deg": 15.543,
+          "board_mm": 2.967
+        },
+        "fit_margin": 0.1868,
+        "format_checks": {
+          "cover_format": "flush_album",
+          "limits": {
+            "gap_mm": 2.7,
+            "rebound_deg": 20.0,
+            "min_board_mm": 2.5
+          },
+          "effective": {
+            "gap_mm": 2.041,
+            "rebound_deg": 15.543,
+            "board_mm": 2.967
+          },
+          "margins": {
+            "gap": 0.244074,
+            "rebound": 0.22285,
+            "thickness": 0.1868
+          },
+          "fit_margin": 0.1868,
+          "fits": true,
+          "failure_reasons": []
+        },
+        "lot_held_out": false,
+        "lot_gate_ok": true,
+        "lot_gate_reason": null,
+        "corrections_final": [],
+        "ordering": {
+          "opened_at": "2026-12-02T01:06:00+00:00",
+          "retests_before_open": [],
+          "retests_after_open": [],
+          "ledger_order_rule": "merged_ledger_sort_by_(at,seq); equal timestamp uses ledger seq (posting order)",
+          "verdict": "no_concurrent_correction",
+          "explanation": "该块无复测更正与裁切并发"
+        },
+        "valid_after_correction": true,
+        "disqualified": false,
+        "failure_reasons": [],
+        "occupied_format_slot": true,
+        "occupied_lot": true
+      },
+      {
+        "cut_no": "QYD-C18-20261202-01-Q02",
+        "coupon_id": "coupon-06-09",
+        "lot": "board-lot-06",
+        "supplier": "FIBER",
+        "cover_format": "pocket_book",
+        "status": "cut",
+        "opened_at": "2026-12-02T01:12:00+00:00",
+        "proposed_by_order": true,
+        "basis": {
+          "order_no": "QYD-C18-20261202-01",
+          "basis_run_id": "run-c18-pls-c2-be1c9e12",
+          "dataset_sha256": "be1c9e12f1fd89c21cc58518179473a535614777e95d427037ccd5077fa34c7e",
+          "components": 2,
+          "planner": "src.domain.handoff.plan",
+          "readback_at": "2026-12-02T01:00:00+00:00"
+        },
+        "effective": {
+          "gap_mm": 2.426,
+          "rebound_deg": 12.579,
+          "board_mm": 2.453
+        },
+        "fit_margin": 0.196585,
+        "format_checks": {
+          "cover_format": "pocket_book",
+          "limits": {
+            "gap_mm": 3.2,
+            "rebound_deg": 16.0,
+            "min_board_mm": 2.05
+          },
+          "effective": {
+            "gap_mm": 2.426,
+            "rebound_deg": 12.579,
+            "board_mm": 2.453
+          },
+          "margins": {
+            "gap": 0.241875,
+            "rebound": 0.213812,
+            "thickness": 0.196585
+          },
+          "fit_margin": 0.196585,
+          "fits": true,
+          "failure_reasons": []
+        },
+        "lot_held_out": false,
+        "lot_gate_ok": true,
+        "lot_gate_reason": null,
+        "corrections_final": [],
+        "ordering": {
+          "opened_at": "2026-12-02T01:12:00+00:00",
+          "retests_before_open": [],
+          "retests_after_open": [],
+          "ledger_order_rule": "merged_ledger_sort_by_(at,seq); equal timestamp uses ledger seq (posting order)",
+          "verdict": "no_concurrent_correction",
+          "explanation": "该块无复测更正与裁切并发"
+        },
+        "valid_after_correction": true,
+        "disqualified": false,
+        "failure_reasons": [],
+        "occupied_format_slot": true,
+        "occupied_lot": true
+      },
+      {
+        "cut_no": "QYD-C18-20261202-01-Q03",
+        "coupon_id": "coupon-02-05",
+        "lot": "board-lot-02",
+        "supplier": "BARK",
+        "cover_format": "case_binding",
+        "status": "cut",
+        "opened_at": "2026-12-02T01:18:00+00:00",
+        "proposed_by_order": true,
+        "basis": {
+          "order_no": "QYD-C18-20261202-01",
+          "basis_run_id": "run-c18-pls-c2-be1c9e12",
+          "dataset_sha256": "be1c9e12f1fd89c21cc58518179473a535614777e95d427037ccd5077fa34c7e",
+          "components": 2,
+          "planner": "src.domain.handoff.plan",
+          "readback_at": "2026-12-02T01:00:00+00:00"
+        },
+        "effective": {
+          "gap_mm": 3.72,
+          "rebound_deg": 14.276,
+          "board_mm": 2.843
+        },
+        "fit_margin": -0.062857,
+        "format_checks": {
+          "cover_format": "case_binding",
+          "limits": {
+            "gap_mm": 3.5,
+            "rebound_deg": 19.0,
+            "min_board_mm": 2.3
+          },
+          "effective": {
+            "gap_mm": 3.72,
+            "rebound_deg": 14.276,
+            "board_mm": 2.843
+          },
+          "margins": {
+            "gap": -0.062857,
+            "rebound": 0.248632,
+            "thickness": 0.236087
+          },
+          "fit_margin": -0.062857,
+          "fits": false,
+          "failure_reasons": [
+            "gap_over_limit"
+          ]
+        },
+        "lot_held_out": false,
+        "lot_gate_ok": true,
+        "lot_gate_reason": null,
+        "corrections_final": [
+          "RET-20261202-04"
+        ],
+        "ordering": {
+          "opened_at": "2026-12-02T01:18:00+00:00",
+          "retests_before_open": [],
+          "retests_after_open": [
+            "RET-20261202-04"
+          ],
+          "ledger_order_rule": "merged_ledger_sort_by_(at,seq); equal timestamp uses ledger seq (posting order)",
+          "verdict": "cut_before_late_retest",
+          "explanation": "裁切入账在先、复测更正晚到；已裁项冻结名额，按更正后状态扣减有效数"
+        },
+        "valid_after_correction": false,
+        "disqualified": true,
+        "failure_reasons": [
+          "gap_over_limit"
+        ],
+        "occupied_format_slot": true,
+        "occupied_lot": true
+      },
+      {
+        "cut_no": "QYD-C18-20261202-01-Q04",
+        "coupon_id": "coupon-10-07",
+        "lot": "board-lot-10",
+        "supplier": "LINEN",
+        "cover_format": "flush_album",
+        "status": "cut",
+        "opened_at": "2026-12-02T01:24:00+00:00",
+        "proposed_by_order": true,
+        "basis": {
+          "order_no": "QYD-C18-20261202-01",
+          "basis_run_id": "run-c18-pls-c2-be1c9e12",
+          "dataset_sha256": "be1c9e12f1fd89c21cc58518179473a535614777e95d427037ccd5077fa34c7e",
+          "components": 2,
+          "planner": "src.domain.handoff.plan",
+          "readback_at": "2026-12-02T01:00:00+00:00"
+        },
+        "effective": {
+          "gap_mm": 1.997,
+          "rebound_deg": 16.954,
+          "board_mm": 2.919
+        },
+        "fit_margin": 0.1523,
+        "format_checks": {
+          "cover_format": "flush_album",
+          "limits": {
+            "gap_mm": 2.7,
+            "rebound_deg": 20.0,
+            "min_board_mm": 2.5
+          },
+          "effective": {
+            "gap_mm": 1.997,
+            "rebound_deg": 16.954,
+            "board_mm": 2.919
+          },
+          "margins": {
+            "gap": 0.26037,
+            "rebound": 0.1523,
+            "thickness": 0.1676
+          },
+          "fit_margin": 0.1523,
+          "fits": true,
+          "failure_reasons": []
+        },
+        "lot_held_out": false,
+        "lot_gate_ok": true,
+        "lot_gate_reason": null,
+        "corrections_final": [],
+        "ordering": {
+          "opened_at": "2026-12-02T01:24:00+00:00",
+          "retests_before_open": [],
+          "retests_after_open": [],
+          "ledger_order_rule": "merged_ledger_sort_by_(at,seq); equal timestamp uses ledger seq (posting order)",
+          "verdict": "no_concurrent_correction",
+          "explanation": "该块无复测更正与裁切并发"
+        },
+        "valid_after_correction": true,
+        "disqualified": false,
+        "failure_reasons": [],
+        "occupied_format_slot": true,
+        "occupied_lot": true
+      },
+      {
+        "cut_no": "QYD-C18-20261202-01-Q05",
+        "coupon_id": "coupon-12-09",
+        "lot": "board-lot-12",
+        "supplier": "LINEN",
+        "cover_format": "pocket_book",
+        "status": "cut",
+        "opened_at": "2026-12-02T01:30:00+00:00",
+        "proposed_by_order": true,
+        "basis": {
+          "order_no": "QYD-C18-20261202-01",
+          "basis_run_id": "run-c18-pls-c2-be1c9e12",
+          "dataset_sha256": "be1c9e12f1fd89c21cc58518179473a535614777e95d427037ccd5077fa34c7e",
+          "components": 2,
+          "planner": "src.domain.handoff.plan",
+          "readback_at": "2026-12-02T01:00:00+00:00"
+        },
+        "effective": {
+          "gap_mm": 2.031,
+          "rebound_deg": 16.6,
+          "board_mm": 2.58
+        },
+        "fit_margin": -0.0375,
+        "format_checks": {
+          "cover_format": "pocket_book",
+          "limits": {
+            "gap_mm": 3.2,
+            "rebound_deg": 16.0,
+            "min_board_mm": 2.05
+          },
+          "effective": {
+            "gap_mm": 2.031,
+            "rebound_deg": 16.6,
+            "board_mm": 2.58
+          },
+          "margins": {
+            "gap": 0.365312,
+            "rebound": -0.0375,
+            "thickness": 0.258537
+          },
+          "fit_margin": -0.0375,
+          "fits": false,
+          "failure_reasons": [
+            "rebound_over_limit"
+          ]
+        },
+        "lot_held_out": false,
+        "lot_gate_ok": true,
+        "lot_gate_reason": null,
+        "corrections_final": [
+          "RET-20261202-05"
+        ],
+        "ordering": {
+          "opened_at": "2026-12-02T01:30:00+00:00",
+          "retests_before_open": [],
+          "retests_after_open": [
+            "RET-20261202-05"
+          ],
+          "ledger_order_rule": "merged_ledger_sort_by_(at,seq); equal timestamp uses ledger seq (posting order)",
+          "verdict": "cut_before_late_retest",
+          "explanation": "裁切入账在先、复测更正晚到；已裁项冻结名额，按更正后状态扣减有效数"
+        },
+        "valid_after_correction": false,
+        "disqualified": true,
+        "failure_reasons": [
+          "rebound_over_limit"
+        ],
+        "occupied_format_slot": true,
+        "occupied_lot": true
+      },
+      {
+        "cut_no": "QYD-C18-20261202-01-Q06",
+        "coupon_id": "coupon-07-07",
+        "lot": "board-lot-07",
+        "supplier": "FIBER",
+        "cover_format": "case_binding",
+        "status": "planned",
+        "opened_at": null,
+        "proposed_by_order": true,
+        "basis": {
+          "order_no": "QYD-C18-20261202-01",
+          "basis_run_id": "run-c18-pls-c2-be1c9e12",
+          "dataset_sha256": "be1c9e12f1fd89c21cc58518179473a535614777e95d427037ccd5077fa34c7e",
+          "components": 2,
+          "planner": "src.domain.handoff.plan",
+          "readback_at": "2026-12-02T01:00:00+00:00"
+        },
+        "effective": {
+          "gap_mm": 2.367,
+          "rebound_deg": 14.246,
+          "board_mm": 2.813
+        },
+        "fit_margin": 0.223043,
+        "format_checks": {
+          "cover_format": "case_binding",
+          "limits": {
+            "gap_mm": 3.5,
+            "rebound_deg": 19.0,
+            "min_board_mm": 2.3
+          },
+          "effective": {
+            "gap_mm": 2.367,
+            "rebound_deg": 14.246,
+            "board_mm": 2.813
+          },
+          "margins": {
+            "gap": 0.323714,
+            "rebound": 0.250211,
+            "thickness": 0.223043
+          },
+          "fit_margin": 0.223043,
+          "fits": true,
+          "failure_reasons": []
+        },
+        "lot_held_out": false,
+        "lot_gate_ok": true,
+        "lot_gate_reason": null,
+        "corrections_final": [],
+        "ordering": null,
+        "valid_after_correction": true,
+        "disqualified": false,
+        "failure_reasons": [],
+        "occupied_format_slot": false,
+        "occupied_lot": false
+      },
+      {
+        "cut_no": "QYD-C18-20261202-01-Q07",
+        "coupon_id": "coupon-11-14",
+        "lot": "board-lot-11",
+        "supplier": "LINEN",
+        "cover_format": "flush_album",
+        "status": "planned",
+        "opened_at": null,
+        "proposed_by_order": true,
+        "basis": {
+          "order_no": "QYD-C18-20261202-01",
+          "basis_run_id": "run-c18-pls-c2-be1c9e12",
+          "dataset_sha256": "be1c9e12f1fd89c21cc58518179473a535614777e95d427037ccd5077fa34c7e",
+          "components": 2,
+          "planner": "src.domain.handoff.plan",
+          "readback_at": "2026-12-02T01:00:00+00:00"
+        },
+        "effective": {
+          "gap_mm": 2.404,
+          "rebound_deg": 16.98,
+          "board_mm": 3.012
+        },
+        "fit_margin": 0.10963,
+        "format_checks": {
+          "cover_format": "flush_album",
+          "limits": {
+            "gap_mm": 2.7,
+            "rebound_deg": 20.0,
+            "min_board_mm": 2.5
+          },
+          "effective": {
+            "gap_mm": 2.404,
+            "rebound_deg": 16.98,
+            "board_mm": 3.012
+          },
+          "margins": {
+            "gap": 0.10963,
+            "rebound": 0.151,
+            "thickness": 0.2048
+          },
+          "fit_margin": 0.10963,
+          "fits": true,
+          "failure_reasons": []
+        },
+        "lot_held_out": false,
+        "lot_gate_ok": true,
+        "lot_gate_reason": null,
+        "corrections_final": [],
+        "ordering": null,
+        "valid_after_correction": true,
+        "disqualified": false,
+        "failure_reasons": [],
+        "occupied_format_slot": false,
+        "occupied_lot": false
+      },
+      {
+        "cut_no": "QYD-C18-20261202-01-Q08",
+        "coupon_id": "coupon-09-05",
+        "lot": "board-lot-09",
+        "supplier": "LINEN",
+        "cover_format": "pocket_book",
+        "status": "planned",
+        "opened_at": null,
+        "proposed_by_order": true,
+        "basis": {
+          "order_no": "QYD-C18-20261202-01",
+          "basis_run_id": "run-c18-pls-c2-be1c9e12",
+          "dataset_sha256": "be1c9e12f1fd89c21cc58518179473a535614777e95d427037ccd5077fa34c7e",
+          "components": 2,
+          "planner": "src.domain.handoff.plan",
+          "readback_at": "2026-12-02T01:00:00+00:00"
+        },
+        "effective": {
+          "gap_mm": 2.444,
+          "rebound_deg": 14.42,
+          "board_mm": 2.351
+        },
+        "fit_margin": 0.09875,
+        "format_checks": {
+          "cover_format": "pocket_book",
+          "limits": {
+            "gap_mm": 3.2,
+            "rebound_deg": 16.0,
+            "min_board_mm": 2.05
+          },
+          "effective": {
+            "gap_mm": 2.444,
+            "rebound_deg": 14.42,
+            "board_mm": 2.351
+          },
+          "margins": {
+            "gap": 0.23625,
+            "rebound": 0.09875,
+            "thickness": 0.146829
+          },
+          "fit_margin": 0.09875,
+          "fits": true,
+          "failure_reasons": []
+        },
+        "lot_held_out": true,
+        "lot_gate_ok": true,
+        "lot_gate_reason": null,
+        "corrections_final": [],
+        "ordering": null,
+        "valid_after_correction": true,
+        "disqualified": false,
+        "failure_reasons": [],
+        "occupied_format_slot": false,
+        "occupied_lot": false
+      },
+      {
+        "cut_no": "QYD-C18-20261202-01-Q09",
+        "coupon_id": "coupon-05-12",
+        "lot": "board-lot-05",
+        "supplier": "FIBER",
+        "cover_format": "case_binding",
+        "status": "planned",
+        "opened_at": null,
+        "proposed_by_order": true,
+        "basis": {
+          "order_no": "QYD-C18-20261202-01",
+          "basis_run_id": "run-c18-pls-c2-be1c9e12",
+          "dataset_sha256": "be1c9e12f1fd89c21cc58518179473a535614777e95d427037ccd5077fa34c7e",
+          "components": 2,
+          "planner": "src.domain.handoff.plan",
+          "readback_at": "2026-12-02T01:00:00+00:00"
+        },
+        "effective": {
+          "gap_mm": 2.581,
+          "rebound_deg": 16.223,
+          "board_mm": 2.856
+        },
+        "fit_margin": 0.146158,
+        "format_checks": {
+          "cover_format": "case_binding",
+          "limits": {
+            "gap_mm": 3.5,
+            "rebound_deg": 19.0,
+            "min_board_mm": 2.3
+          },
+          "effective": {
+            "gap_mm": 2.581,
+            "rebound_deg": 16.223,
+            "board_mm": 2.856
+          },
+          "margins": {
+            "gap": 0.262571,
+            "rebound": 0.146158,
+            "thickness": 0.241739
+          },
+          "fit_margin": 0.146158,
+          "fits": true,
+          "failure_reasons": []
+        },
+        "lot_held_out": true,
+        "lot_gate_ok": true,
+        "lot_gate_reason": null,
+        "corrections_final": [],
+        "ordering": null,
+        "valid_after_correction": true,
+        "disqualified": false,
+        "failure_reasons": [],
+        "occupied_format_slot": false,
+        "occupied_lot": false
+      }
+    ],
+    "summary": {
+      "order_no": "QYD-C18-20261202-01",
+      "capacity": 9,
+      "basis": {
+        "run_id": "run-c18-pls-c2-be1c9e12",
+        "dataset_name": "wuxiu-board-coupon-c18.json",
+        "dataset_sha256": "be1c9e12f1fd89c21cc58518179473a535614777e95d427037ccd5077fa34c7e",
+        "components": 2,
+        "model_metrics": {
+          "holdout_gap_mae_mm": 0.165908,
+          "holdout_rebound_mae_deg": 0.964419
+        },
+        "handoff_gate": {
+          "metric": "holdout_gap_mae_mm",
+          "threshold": 0.7,
+          "observed": 0.165908,
+          "approved": true
+        },
+        "planner": "src.domain.handoff.plan",
+        "readback_at": "2026-12-02T09:00:00+08:00",
+        "handoff": {
+          "metric": "holdout_gap_mae_mm",
+          "operator": "<=",
+          "threshold": 0.7,
+          "success_action": "release_cover_board_mockup_cards",
+          "fallback_action": "repeat_board_coupon_and_binding_measurements",
+          "observed": 0.165908,
+          "eligible": true,
+          "action": "release_cover_board_mockup_cards",
+          "review_ids": [
+            "coupon-01-03",
+            "coupon-01-10",
+            "coupon-01-13",
+            "coupon-04-15",
+            "coupon-05-05",
+            "coupon-05-09",
+            "coupon-05-11",
+            "coupon-05-15",
+            "coupon-06-05",
+            "coupon-08-08",
+            "coupon-08-09",
+            "coupon-09-06",
+            "coupon-09-14",
+            "coupon-10-13",
+            "coupon-11-05",
+            "coupon-11-09",
+            "coupon-12-03",
+            "coupon-12-08",
+            "coupon-12-12",
+            "coupon-12-13"
+          ]
+        }
+      },
+      "cut_count": 5,
+      "planned_count": 4,
+      "remaining_slots": 4,
+      "cut_lots_occupied": [
+        "board-lot-02",
+        "board-lot-06",
+        "board-lot-08",
+        "board-lot-10",
+        "board-lot-12"
+      ],
+      "valid_cut_count": 3,
+      "disqualified_count": 2,
+      "disqualified_items": [
+        {
+          "cut_no": "QYD-C18-20261202-01-Q03",
+          "coupon_id": "coupon-02-05",
+          "lot": "board-lot-02",
+          "cover_format": "case_binding",
+          "failure_reasons": [
+            "gap_over_limit"
+          ]
+        },
+        {
+          "cut_no": "QYD-C18-20261202-01-Q05",
+          "coupon_id": "coupon-12-09",
+          "lot": "board-lot-12",
+          "cover_format": "pocket_book",
+          "failure_reasons": [
+            "rebound_over_limit"
+          ]
+        }
+      ],
+      "frozen_covered_formats": [
+        "flush_album",
+        "pocket_book"
+      ],
+      "ledger": [
+        {
+          "ledger_index": 1,
+          "kind": "model_approved",
+          "at": "2026-12-02T00:50:00+00:00",
+          "seq": 0,
+          "ref": "run-c18-pls-c2-be1c9e12",
+          "coupon_id": null,
+          "detail": "reviewer 批准：holdout_gap_mae_mm=0.165908 ≤ 0.70"
+        },
+        {
+          "ledger_index": 2,
+          "kind": "order_readback",
+          "at": "2026-12-02T01:00:00+00:00",
+          "seq": 100,
+          "ref": "QYD-C18-20261202-01",
+          "coupon_id": null,
+          "detail": "回读 capacity=9 切样单作为开裁依据"
+        },
+        {
+          "ledger_index": 3,
+          "kind": "cut_opened",
+          "at": "2026-12-02T01:06:00+00:00",
+          "seq": 101,
+          "ref": "QYD-C18-20261202-01-Q01",
+          "coupon_id": "coupon-08-03",
+          "detail": "已裁开裁：flush_album / board-lot-08"
+        },
+        {
+          "ledger_index": 4,
+          "kind": "cut_opened",
+          "at": "2026-12-02T01:12:00+00:00",
+          "seq": 102,
+          "ref": "QYD-C18-20261202-01-Q02",
+          "coupon_id": "coupon-06-09",
+          "detail": "已裁开裁：pocket_book / board-lot-06"
+        },
+        {
+          "ledger_index": 5,
+          "kind": "cut_opened",
+          "at": "2026-12-02T01:18:00+00:00",
+          "seq": 103,
+          "ref": "QYD-C18-20261202-01-Q03",
+          "coupon_id": "coupon-02-05",
+          "detail": "已裁开裁：case_binding / board-lot-02"
+        },
+        {
+          "ledger_index": 6,
+          "kind": "cut_opened",
+          "at": "2026-12-02T01:24:00+00:00",
+          "seq": 104,
+          "ref": "QYD-C18-20261202-01-Q04",
+          "coupon_id": "coupon-10-07",
+          "detail": "已裁开裁：flush_album / board-lot-10"
+        },
+        {
+          "ledger_index": 7,
+          "kind": "cut_opened",
+          "at": "2026-12-02T01:30:00+00:00",
+          "seq": 105,
+          "ref": "QYD-C18-20261202-01-Q05",
+          "coupon_id": "coupon-12-09",
+          "detail": "已裁开裁：pocket_book / board-lot-12"
+        },
+        {
+          "ledger_index": 8,
+          "kind": "retest_posted",
+          "at": "2026-12-02T02:12:00+00:00",
+          "seq": 1,
+          "ref": "RET-20261202-01",
+          "coupon_id": "coupon-01-02",
+          "detail": "留出批次 board-lot-01 晚到复测：合页反弹更正，误差对回到 2.0° 带内"
+        },
+        {
+          "ledger_index": 9,
+          "kind": "retest_posted",
+          "at": "2026-12-02T02:18:00+00:00",
+          "seq": 2,
+          "ref": "RET-20261202-02",
+          "coupon_id": "coupon-05-14",
+          "detail": "留出批次 board-lot-05 晚到复测：合页反弹更正，误差对回到带内"
+        },
+        {
+          "ledger_index": 10,
+          "kind": "retest_posted",
+          "at": "2026-12-02T02:26:00+00:00",
+          "seq": 3,
+          "ref": "RET-20261202-03",
+          "coupon_id": "coupon-09-13",
+          "detail": "留出批次 board-lot-09 晚到复测：合页反弹更正，误差对回到带内"
+        },
+        {
+          "ledger_index": 11,
+          "kind": "retest_posted",
+          "at": "2026-12-02T02:40:00+00:00",
+          "seq": 4,
+          "ref": "RET-20261202-04",
+          "coupon_id": "coupon-02-05",
+          "detail": "已裁 Q03（精装硬封面 case_binding）复测缝隙更正为 3.72mm，超过 3.50mm 上限"
+        },
+        {
+          "ledger_index": 12,
+          "kind": "retest_posted",
+          "at": "2026-12-02T02:52:00+00:00",
+          "seq": 5,
+          "ref": "RET-20261202-05",
+          "coupon_id": "coupon-12-09",
+          "detail": "已裁 Q05（口袋本 pocket_book）复测反弹更正为 16.60°，超过 16.0° 上限"
+        }
+      ]
+    }
+  },
+  "replan": {
+    "optimizer": "exact_dp_lot_to_format_coverage_first",
+    "policy": {
+      "gate_basis": "error_band",
+      "ratio": 0.9,
+      "gap_error_band_mm": 0.7,
+      "rebound_error_band_deg": 2.0
+    },
+    "remaining_slots": 4,
+    "slots_filled": 4,
+    "slots_unfilled": 0,
+    "occupied_lots_after": [
+      "board-lot-02",
+      "board-lot-03",
+      "board-lot-04",
+      "board-lot-06",
+      "board-lot-07",
+      "board-lot-08",
+      "board-lot-10",
+      "board-lot-11",
+      "board-lot-12"
+    ],
+    "new_items": [
+      {
+        "coupon_id": "coupon-04-01",
+        "lot": "board-lot-04",
+        "supplier": "BARK",
+        "cover_format": "pocket_book",
+        "fit_margin": 0.178438,
+        "fit": {
+          "cover_format": "pocket_book",
+          "limits": {
+            "gap_mm": 3.2,
+            "rebound_deg": 16.0,
+            "min_board_mm": 2.05
+          },
+          "effective": {
+            "gap_mm": 2.629,
+            "rebound_deg": 12.217,
+            "board_mm": 2.671
+          },
+          "margins": {
+            "gap": 0.178438,
+            "rebound": 0.236437,
+            "thickness": 0.302927
+          },
+          "fit_margin": 0.178438,
+          "fits": true,
+          "failure_reasons": []
+        },
+        "validation_lot": false,
+        "corrections_applied": [],
+        "slot_no": 1,
+        "new_cut_no": "NEW-01"
+      },
+      {
+        "coupon_id": "coupon-03-06",
+        "lot": "board-lot-03",
+        "supplier": "BARK",
+        "cover_format": "case_binding",
+        "fit_margin": 0.166684,
+        "fit": {
+          "cover_format": "case_binding",
+          "limits": {
+            "gap_mm": 3.5,
+            "rebound_deg": 19.0,
+            "min_board_mm": 2.3
+          },
+          "effective": {
+            "gap_mm": 1.815,
+            "rebound_deg": 15.833,
+            "board_mm": 2.806
+          },
+          "margins": {
+            "gap": 0.481429,
+            "rebound": 0.166684,
+            "thickness": 0.22
+          },
+          "fit_margin": 0.166684,
+          "fits": true,
+          "failure_reasons": []
+        },
+        "validation_lot": false,
+        "corrections_applied": [],
+        "slot_no": 2,
+        "new_cut_no": "NEW-02"
+      },
+      {
+        "coupon_id": "coupon-07-07",
+        "lot": "board-lot-07",
+        "supplier": "FIBER",
+        "cover_format": "case_binding",
+        "fit_margin": 0.223043,
+        "fit": {
+          "cover_format": "case_binding",
+          "limits": {
+            "gap_mm": 3.5,
+            "rebound_deg": 19.0,
+            "min_board_mm": 2.3
+          },
+          "effective": {
+            "gap_mm": 2.367,
+            "rebound_deg": 14.246,
+            "board_mm": 2.813
+          },
+          "margins": {
+            "gap": 0.323714,
+            "rebound": 0.250211,
+            "thickness": 0.223043
+          },
+          "fit_margin": 0.223043,
+          "fits": true,
+          "failure_reasons": []
+        },
+        "validation_lot": false,
+        "corrections_applied": [],
+        "slot_no": 3,
+        "new_cut_no": "NEW-03"
+      },
+      {
+        "coupon_id": "coupon-11-10",
+        "lot": "board-lot-11",
+        "supplier": "LINEN",
+        "cover_format": "case_binding",
+        "fit_margin": 0.186087,
+        "fit": {
+          "cover_format": "case_binding",
+          "limits": {
+            "gap_mm": 3.5,
+            "rebound_deg": 19.0,
+            "min_board_mm": 2.3
+          },
+          "effective": {
+            "gap_mm": 2.603,
+            "rebound_deg": 14.93,
+            "board_mm": 2.728
+          },
+          "margins": {
+            "gap": 0.256286,
+            "rebound": 0.214211,
+            "thickness": 0.186087
+          },
+          "fit_margin": 0.186087,
+          "fits": true,
+          "failure_reasons": []
+        },
+        "validation_lot": false,
+        "corrections_applied": [],
+        "slot_no": 4,
+        "new_cut_no": "NEW-04"
+      }
+    ],
+    "covered_formats_final": [
+      "flush_album",
+      "pocket_book",
+      "case_binding"
+    ],
+    "uncovered_formats_final": [],
+    "coverage_detail": {
+      "flush_album": {
+        "has_valid_specimen": true,
+        "frozen_valid_cut_nos": [
+          "QYD-C18-20261202-01-Q01",
+          "QYD-C18-20261202-01-Q04"
+        ],
+        "new_cut_nos": [],
+        "valid_specimen_count": 2
+      },
+      "pocket_book": {
+        "has_valid_specimen": true,
+        "frozen_valid_cut_nos": [
+          "QYD-C18-20261202-01-Q02"
+        ],
+        "new_cut_nos": [
+          "NEW-01"
+        ],
+        "valid_specimen_count": 2
+      },
+      "case_binding": {
+        "has_valid_specimen": true,
+        "frozen_valid_cut_nos": [],
+        "new_cut_nos": [
+          "NEW-02",
+          "NEW-03",
+          "NEW-04"
+        ],
+        "valid_specimen_count": 3
+      }
+    },
+    "objective": {
+      "covered_format_count": 3,
+      "assigned_new_count": 4,
+      "total_fit_margin": 0.754252,
+      "tie_signature": [
+        [
+          1,
+          "board-lot-04",
+          "coupon-04-01"
+        ],
+        [
+          2,
+          "board-lot-03",
+          "coupon-03-06"
+        ],
+        [
+          2,
+          "board-lot-07",
+          "coupon-07-07"
+        ],
+        [
+          2,
+          "board-lot-11",
+          "coupon-11-10"
+        ]
+      ]
+    },
+    "available_lots": [
+      "board-lot-01",
+      "board-lot-03",
+      "board-lot-04",
+      "board-lot-05",
+      "board-lot-07",
+      "board-lot-09",
+      "board-lot-11"
+    ],
+    "skipped_lots": []
+  },
+  "final_plan": {
+    "items": [
+      {
+        "entry": "QYD-C18-20261202-01-Q01",
+        "coupon_id": "coupon-08-03",
+        "lot": "board-lot-08",
+        "cover_format": "flush_album",
+        "origin": "already_cut_frozen",
+        "valid": true,
+        "disqualified": false,
+        "fit_margin": 0.1868,
+        "failure_reasons": [],
+        "opened_at": "2026-12-02T01:06:00+00:00"
+      },
+      {
+        "entry": "QYD-C18-20261202-01-Q02",
+        "coupon_id": "coupon-06-09",
+        "lot": "board-lot-06",
+        "cover_format": "pocket_book",
+        "origin": "already_cut_frozen",
+        "valid": true,
+        "disqualified": false,
+        "fit_margin": 0.196585,
+        "failure_reasons": [],
+        "opened_at": "2026-12-02T01:12:00+00:00"
+      },
+      {
+        "entry": "QYD-C18-20261202-01-Q03",
+        "coupon_id": "coupon-02-05",
+        "lot": "board-lot-02",
+        "cover_format": "case_binding",
+        "origin": "already_cut_frozen",
+        "valid": false,
+        "disqualified": true,
+        "fit_margin": -0.062857,
+        "failure_reasons": [
+          "gap_over_limit"
+        ],
+        "opened_at": "2026-12-02T01:18:00+00:00"
+      },
+      {
+        "entry": "QYD-C18-20261202-01-Q04",
+        "coupon_id": "coupon-10-07",
+        "lot": "board-lot-10",
+        "cover_format": "flush_album",
+        "origin": "already_cut_frozen",
+        "valid": true,
+        "disqualified": false,
+        "fit_margin": 0.1523,
+        "failure_reasons": [],
+        "opened_at": "2026-12-02T01:24:00+00:00"
+      },
+      {
+        "entry": "QYD-C18-20261202-01-Q05",
+        "coupon_id": "coupon-12-09",
+        "lot": "board-lot-12",
+        "cover_format": "pocket_book",
+        "origin": "already_cut_frozen",
+        "valid": false,
+        "disqualified": true,
+        "fit_margin": -0.0375,
+        "failure_reasons": [
+          "rebound_over_limit"
+        ],
+        "opened_at": "2026-12-02T01:30:00+00:00"
+      },
+      {
+        "entry": "NEW-01",
+        "coupon_id": "coupon-04-01",
+        "lot": "board-lot-04",
+        "cover_format": "pocket_book",
+        "origin": "replan_remaining_slot",
+        "valid": true,
+        "disqualified": false,
+        "fit_margin": 0.178438,
+        "failure_reasons": [],
+        "opened_at": null
+      },
+      {
+        "entry": "NEW-02",
+        "coupon_id": "coupon-03-06",
+        "lot": "board-lot-03",
+        "cover_format": "case_binding",
+        "origin": "replan_remaining_slot",
+        "valid": true,
+        "disqualified": false,
+        "fit_margin": 0.166684,
+        "failure_reasons": [],
+        "opened_at": null
+      },
+      {
+        "entry": "NEW-03",
+        "coupon_id": "coupon-07-07",
+        "lot": "board-lot-07",
+        "cover_format": "case_binding",
+        "origin": "replan_remaining_slot",
+        "valid": true,
+        "disqualified": false,
+        "fit_margin": 0.223043,
+        "failure_reasons": [],
+        "opened_at": null
+      },
+      {
+        "entry": "NEW-04",
+        "coupon_id": "coupon-11-10",
+        "lot": "board-lot-11",
+        "cover_format": "case_binding",
+        "origin": "replan_remaining_slot",
+        "valid": true,
+        "disqualified": false,
+        "fit_margin": 0.186087,
+        "failure_reasons": [],
+        "opened_at": null
+      }
+    ],
+    "total_slots": 9,
+    "frozen_cut": 5,
+    "replanned": 4,
+    "valid_items": 7,
+    "disqualified_frozen": 2,
+    "format_slots": {
+      "flush_album": 2,
+      "pocket_book": 3,
+      "case_binding": 4
+    },
+    "format_valid": {
+      "flush_album": true,
+      "pocket_book": true,
+      "case_binding": true
+    },
+    "covered_formats": [
+      "flush_album",
+      "pocket_book",
+      "case_binding"
+    ]
+  },
+  "recut_concurrency": {
+    "rows": [
+      {
+        "new_cut_no": "NEW-01",
+        "coupon_id": "coupon-04-01",
+        "lot": "board-lot-04",
+        "cover_format": "pocket_book",
+        "opened_at": "2026-12-02T11:20:00+08:00",
+        "retest_record": null,
+        "retest_posted_at": null,
+        "ordering": "no_concurrent_retest",
+        "corrections_effective_at_open": [],
+        "fit_at_open": {
+          "fits": true,
+          "fit_margin": 0.178438,
+          "effective": {
+            "gap_mm": 2.629,
+            "rebound_deg": 12.217,
+            "board_mm": 2.671
+          },
+          "failure_reasons": []
+        },
+        "basis_decision": "按入账先后以更正后依据开裁，复判仍达标，凭补裁单确认"
+      },
+      {
+        "new_cut_no": "NEW-02",
+        "coupon_id": "coupon-03-06",
+        "lot": "board-lot-03",
+        "cover_format": "case_binding",
+        "opened_at": "2026-12-02T11:28:00+08:00",
+        "retest_record": "RET-20261202-06",
+        "retest_posted_at": "2026-12-02T11:24:00+08:00",
+        "ordering": "retest_first_by_ledger_order",
+        "corrections_effective_at_open": [
+          "RET-20261202-06"
+        ],
+        "fit_at_open": {
+          "fits": true,
+          "fit_margin": 0.158947,
+          "effective": {
+            "gap_mm": 1.815,
+            "rebound_deg": 15.98,
+            "board_mm": 2.806
+          },
+          "failure_reasons": []
+        },
+        "basis_decision": "按入账先后以更正后依据开裁，复判仍达标，凭补裁单确认"
+      },
+      {
+        "new_cut_no": "NEW-03",
+        "coupon_id": "coupon-07-07",
+        "lot": "board-lot-07",
+        "cover_format": "case_binding",
+        "opened_at": "2026-12-02T11:35:00+08:00",
+        "retest_record": "RET-20261202-07",
+        "retest_posted_at": "2026-12-02T11:35:00+08:00",
+        "ordering": "same_timestamp_ledger_seq_decides_retest_first",
+        "corrections_effective_at_open": [
+          "RET-20261202-07"
+        ],
+        "fit_at_open": {
+          "fits": true,
+          "fit_margin": 0.223043,
+          "effective": {
+            "gap_mm": 2.467,
+            "rebound_deg": 14.246,
+            "board_mm": 2.813
+          },
+          "failure_reasons": []
+        },
+        "basis_decision": "按入账先后以更正后依据开裁，复判仍达标，凭补裁单确认"
+      },
+      {
+        "new_cut_no": "NEW-04",
+        "coupon_id": "coupon-11-10",
+        "lot": "board-lot-11",
+        "cover_format": "case_binding",
+        "opened_at": "2026-12-02T11:42:00+08:00",
+        "retest_record": null,
+        "retest_posted_at": null,
+        "ordering": "no_concurrent_retest",
+        "corrections_effective_at_open": [],
+        "fit_at_open": {
+          "fits": true,
+          "fit_margin": 0.186087,
+          "effective": {
+            "gap_mm": 2.603,
+            "rebound_deg": 14.93,
+            "board_mm": 2.728
+          },
+          "failure_reasons": []
+        },
+        "basis_decision": "按入账先后以更正后依据开裁，复判仍达标，凭补裁单确认"
+      }
+    ],
+    "ledger": [
+      {
+        "ledger_index": 13,
+        "kind": "cut_opened",
+        "at": "2026-12-02T03:20:00+00:00",
+        "seq": 31,
+        "ref": "NEW-01",
+        "coupon_id": "coupon-04-01",
+        "detail": "余位补裁开裁：pocket_book / board-lot-04"
+      },
+      {
+        "ledger_index": 14,
+        "kind": "retest_posted",
+        "at": "2026-12-02T03:24:00+00:00",
+        "seq": 20,
+        "ref": "RET-20261202-06",
+        "coupon_id": "coupon-03-06",
+        "detail": "补裁前复测微调：11:24 入账，早于 NEW-02 的 11:28 开裁"
+      },
+      {
+        "ledger_index": 15,
+        "kind": "cut_opened",
+        "at": "2026-12-02T03:28:00+00:00",
+        "seq": 32,
+        "ref": "NEW-02",
+        "coupon_id": "coupon-03-06",
+        "detail": "余位补裁开裁：case_binding / board-lot-03"
+      },
+      {
+        "ledger_index": 16,
+        "kind": "retest_posted",
+        "at": "2026-12-02T03:35:00+00:00",
+        "seq": 21,
+        "ref": "RET-20261202-07",
+        "coupon_id": "coupon-07-07",
+        "detail": "与 NEW-03 开裁同为 11:35:00；复测台账 seq=21 先于开裁 seq=22"
+      },
+      {
+        "ledger_index": 17,
+        "kind": "cut_opened",
+        "at": "2026-12-02T03:35:00+00:00",
+        "seq": 22,
+        "ref": "NEW-03",
+        "coupon_id": "coupon-07-07",
+        "detail": "余位补裁开裁：case_binding / board-lot-07"
+      },
+      {
+        "ledger_index": 18,
+        "kind": "cut_opened",
+        "at": "2026-12-02T03:42:00+00:00",
+        "seq": 34,
+        "ref": "NEW-04",
+        "coupon_id": "coupon-11-10",
+        "detail": "余位补裁开裁：case_binding / board-lot-11"
+      }
+    ],
+    "extra_corrections": [
+      {
+        "record_id": "RET-20261202-06",
+        "coupon_id": "coupon-03-06",
+        "at": "2026-12-02T11:24:00+08:00",
+        "seq": 20,
+        "corrected_rebound_deg": 15.98,
+        "note": "补裁前复测微调：11:24 入账，早于 NEW-02 的 11:28 开裁"
+      },
+      {
+        "record_id": "RET-20261202-07",
+        "coupon_id": "coupon-07-07",
+        "at": "2026-12-02T11:35:00+08:00",
+        "seq": 21,
+        "corrected_gap_mm": 2.467,
+        "note": "与 NEW-03 开裁同为 11:35:00；复测台账 seq=21 先于开裁 seq=22"
+      }
+    ]
+  },
+  "reproducibility": {
+    "kernel": "src.domain.cutplan (pure functions, no DB/network)",
+    "demo": "backend/scripts/cut_reconcile_demo.py",
+    "tests": "backend/tests/test_cut_domain.py"
+  },
+  "conclusion": {
+    "held_lots_valid_after_retests": [
+      "board-lot-01",
+      "board-lot-05",
+      "board-lot-09"
+    ],
+    "frozen_cut": 5,
+    "frozen_valid": 3,
+    "frozen_disqualified_deducted": 2,
+    "disqualified": [
+      {
+        "cut_no": "QYD-C18-20261202-01-Q03",
+        "coupon_id": "coupon-02-05",
+        "lot": "board-lot-02",
+        "cover_format": "case_binding",
+        "failure_reasons": [
+          "gap_over_limit"
+        ]
+      },
+      {
+        "cut_no": "QYD-C18-20261202-01-Q05",
+        "coupon_id": "coupon-12-09",
+        "lot": "board-lot-12",
+        "cover_format": "pocket_book",
+        "failure_reasons": [
+          "rebound_over_limit"
+        ]
+      }
+    ],
+    "remaining_slots_filled": 4,
+    "new_cuts": [
+      {
+        "new_cut_no": "NEW-01",
+        "coupon_id": "coupon-04-01",
+        "lot": "board-lot-04",
+        "cover_format": "pocket_book",
+        "fit_margin": 0.178438
+      },
+      {
+        "new_cut_no": "NEW-02",
+        "coupon_id": "coupon-03-06",
+        "lot": "board-lot-03",
+        "cover_format": "case_binding",
+        "fit_margin": 0.166684
+      },
+      {
+        "new_cut_no": "NEW-03",
+        "coupon_id": "coupon-07-07",
+        "lot": "board-lot-07",
+        "cover_format": "case_binding",
+        "fit_margin": 0.223043
+      },
+      {
+        "new_cut_no": "NEW-04",
+        "coupon_id": "coupon-11-10",
+        "lot": "board-lot-11",
+        "cover_format": "case_binding",
+        "fit_margin": 0.186087
+      }
+    ],
+    "formats_with_valid_specimen_final": [
+      "flush_album",
+      "pocket_book",
+      "case_binding"
+    ],
+    "format_valid": {
+      "flush_album": true,
+      "pocket_book": true,
+      "case_binding": true
+    },
+    "objective": {
+      "covered_format_count": 3,
+      "assigned_new_count": 4,
+      "total_fit_margin": 0.754252,
+      "tie_signature": [
+        [
+          1,
+          "board-lot-04",
+          "coupon-04-01"
+        ],
+        [
+          2,
+          "board-lot-03",
+          "coupon-03-06"
+        ],
+        [
+          2,
+          "board-lot-07",
+          "coupon-07-07"
+        ],
+        [
+          2,
+          "board-lot-11",
+          "coupon-11-10"
+        ]
+      ]
+    },
+    "recut_concurrency_confirmed": [
+      "NEW-01",
+      "NEW-02",
+      "NEW-03",
+      "NEW-04"
+    ],
+    "statement": "三条留出批次 `board-lot-01`、`board-lot-05`、`board-lot-09` 经复测更正后双项误差对达标率均为 15/15（≥九成），均为有效试样批次；已裁 5 块中 2 块（`QYD-C18-20261202-01-Q03`、`QYD-C18-20261202-01-Q05`）经晚到复测更正后失格，仍占原版式名额与纸板批次、有效数扣减为 3；余下 4 个名额在未占用批次中精确重排，新排 4 块（`NEW-01`→pocket_book(`coupon-04-01`/board-lot-04,m=+0.1784)、`NEW-02`→case_binding(`coupon-03-06`/board-lot-03,m=+0.1667)、`NEW-03`→case_binding(`coupon-07-07`/board-lot-07,m=+0.2230)、`NEW-04`→case_binding(`coupon-11-10`/board-lot-11,m=+0.1861)），最终有有效试样的版式为 `flush_album`、`pocket_book`、`case_binding`（三种版式全部覆盖，达到上限 3）；补裁并发 4 单按入账先后回读开裁依据，全部凭更正后依据确认。"
+  }
+}
